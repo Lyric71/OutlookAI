@@ -6,7 +6,7 @@
 [Setup]
 AppId=Lyric71.OutlookAI.Personal
 AppName=OutlookAI Personal
-AppVersion=1.0.0-beta.1
+AppVersion=1.0.0-beta.2
 AppPublisher=Lyric71
 AppPublisherURL=https://github.com/Lyric71/OutlookAI
 AppUpdatesURL=https://github.com/Lyric71/OutlookAI/releases

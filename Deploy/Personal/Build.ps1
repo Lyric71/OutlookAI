@@ -92,7 +92,7 @@ Copy-Item -LiteralPath "$local\OutlookAI.vsto" -Destination $ver -Force
 if($LASTEXITCODE){throw 'helper compile'}
 Copy-Item -LiteralPath LICENSE -Destination "$local\LICENSE.txt" -Force
 Copy-Item -LiteralPath "$PSScriptRoot\THIRD-PARTY-NOTICES.txt" -Destination $local
-[IO.File]::WriteAllText("$local\version.json",'{"tag":"v1.0.0-beta.1","repo":"Lyric71/OutlookAI","edition":"Personal"}')
+[IO.File]::WriteAllText("$local\version.json",'{"tag":"v1.0.0-beta.2","repo":"Lyric71/OutlookAI","edition":"Personal"}')
 & $Iscc /Q "/DPayload=$local" "/O$build" Deploy\Personal\Setup.iss
 if($LASTEXITCODE){throw 'installer compile'}
 Get-Item "$build\OutlookAI-Personal-Setup.exe" | Format-List FullName,Length
