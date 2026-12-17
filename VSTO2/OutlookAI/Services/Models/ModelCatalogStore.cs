@@ -69,12 +69,17 @@ namespace OutlookAI.Services.Models
             _lockTimeout = lockTimeout ?? DefaultLockTimeout;
         }
 
+#if PERSONAL
+        public static string DefaultSharedPath => Path.Combine(Config.ProfileDirectory, FileName);
+        public static string DefaultUserPath => Path.Combine(Config.ProfileDirectory, "backup", FileName);
+#else
         public static string DefaultSharedPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "OutlookAI", FileName);
 
         public static string DefaultUserPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OutlookAI", FileName);
 
+#endif
         public string SharedPath { get; }
         public string UserPath { get; }
 

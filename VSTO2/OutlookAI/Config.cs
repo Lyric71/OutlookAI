@@ -23,9 +23,16 @@ namespace OutlookAI
 
         public const string DefaultAdminPassword = "admin";
         public const string DefaultVoiceModel = "gpt-realtime-1.5";
+#if PERSONAL
+        public static readonly string ProfileDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OutlookAI", "Personal");
+        public static readonly string DefaultCodexAuthPath = Path.Combine(ProfileDirectory, "auth.json");
+        public const bool DefaultWriteToolsEnabled = false;
+#else
         public const string DefaultCodexAuthPath = @"C:\ProgramData\OutlookAI\auth.json";
-        public const string DefaultReasoningEffort = ReasoningEffortNames.Auto;
         public const bool DefaultWriteToolsEnabled = true;
+#endif
+        public const string DefaultReasoningEffort = ReasoningEffortNames.Auto;
         public const int DefaultMaxBulkExportRows = 2000;
         private const int MinBulkExportRows = 1;
         // Shared with the interactive export path so the two Excel exporters
@@ -155,6 +162,11 @@ namespace OutlookAI
         // Global config: admin-controlled, applies to all users on this server.
         // %ProgramW6432% so a 32-bit Outlook still finds the installer's
         // C:\Program Files\OutlookAI, not Program Files (x86).
+#if PERSONAL
+        private const string GlobalConfigFilePath = null;
+        private const string UserConfigFilePath = null;
+        private static readonly string SharedConfigFilePath = Path.Combine(ProfileDirectory, "config.xml");
+#else
         private static readonly string GlobalConfigFilePath = Path.Combine(
             Environment.GetEnvironmentVariable("ProgramW6432")
                 ?? Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
@@ -179,6 +191,7 @@ namespace OutlookAI
             "config.xml"
         );
 
+#endif
         static Config()
         {
             LoadConfig();

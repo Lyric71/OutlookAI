@@ -91,7 +91,7 @@ namespace OutlookAI
         // Test seam: how a failed save is reported.
         internal static Action<IWin32Window, string> ReportSaveFailed = (owner, reason) => MessageBox.Show(
             owner,
-            "The settings could not be saved for all users, so nothing changed.\n\n" + reason,
+            "Settings could not be saved.\n\n" + reason,
             "OutlookAI Settings",
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning);
@@ -276,6 +276,16 @@ namespace OutlookAI
 
             BuildAiBehaviorGroup();
             BuildUpdatesGroup();
+#if PERSONAL
+            // The RDS installer and shared-account updater must never run from this edition.
+            _btnCheckNow.Click -= BtnCheckNow_Click;
+            _btnCheckNow.Text = "Downloads";
+            _btnCheckNow.Click += (s, e) => System.Diagnostics.Process.Start(
+                "https://github.com/Lyric71/OutlookAI/releases");
+            _btnInstallUpdate.Visible = false;
+            _lblCurrentVersion.Text = "Personal 1.0.0 beta";
+            _lblUpdateStatus.Text = "Download personal updates from the GitHub releases page.";
+#endif
 
             var tabs = new TabControl { Dock = DockStyle.Fill };
             OfficeStyle.Tabs(tabs);
@@ -441,7 +451,7 @@ namespace OutlookAI
                 ForeColor = Color.DarkGreen,
                 Font = new Font("Segoe UI", 8F, FontStyle.Italic),
                 Visible = false,
-                Text = "Saved for all users on this machine."
+                Text = "Settings saved."
             };
 
             grpAi.Controls.AddRange(new Control[]
@@ -1165,7 +1175,7 @@ namespace OutlookAI
                 ShowPasswordHint();
                 MessageBox.Show(
                     this,
-                    "Admin password updated for all users on this machine.",
+                    "Administrator password updated.",
                     "OutlookAI Settings",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -1214,7 +1224,11 @@ namespace OutlookAI
             }
             var confirm = MessageBox.Show(
                 this,
+#if PERSONAL
+                "Sign your Windows profile out of ChatGPT in OutlookAI?",
+#else
                 "Sign OutlookAI out of ChatGPT? Other Outlook users on this server will need to sign in again.",
+#endif
                 "OutlookAI",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
